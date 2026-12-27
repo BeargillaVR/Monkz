@@ -1,0 +1,27 @@
+name: Build MONKZ APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get MONKZ project
+        uses: actions/checkout@v4
+
+      - name: Install Godot
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y godot4
+
+      - name: Build Android APK
+        run: |
+          godot --headless --path . --export-debug "Android" MONKZ.apk
+
+      - name: Upload MONKZ APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MONKZ-APK
+          path: MONKZ.apk
