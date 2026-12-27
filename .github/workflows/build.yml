@@ -1,0 +1,14 @@
+name: Build MONKZ APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get MONKZ project
+        uses: actions/checkout@v4
+
+      - name: Build APK
+        run: echo "MONKZ project downloaded successfully"
